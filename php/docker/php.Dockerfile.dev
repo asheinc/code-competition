@@ -1,0 +1,12 @@
+FROM php:8.3-fpm-alpine
+
+RUN apk add --no-cache libzip-dev git openssh-client \
+    && docker-php-ext-install pdo_mysql opcache zip
+
+COPY --from=composer:2.7 /usr/bin/composer /usr/bin/composer
+
+WORKDIR /var/www/html
+
+RUN echo "opcache.enable=0" > /usr/local/etc/php/conf.d/opcache-dev.ini
+
+EXPOSE 9000

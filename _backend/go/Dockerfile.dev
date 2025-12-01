@@ -1,0 +1,15 @@
+FROM golang:1.23-alpine
+
+WORKDIR /app
+
+COPY backend/go.mod backend/go.sum ./
+RUN go mod download
+
+RUN apk add --no-cache git
+RUN go install github.com/cosmtrek/air@v1.45.0
+
+# COPY .air.toml .
+
+EXPOSE 8080
+
+CMD ["air"]
