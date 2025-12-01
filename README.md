@@ -53,11 +53,11 @@ Dockerfile などが frontend/, backend/ の直下にくる形です。
 ```
 docker compose up --build
 ```
-本番環境は
+を、本番環境は
 ```
 docker compose -f docker-compose.prod.yml up --build
 ```
-でそれぞれ立ち上がります。  
+を project/ ディレクトリで実行することでそれぞれ立ち上がります。  
 フロントエンドは localhost:3000 で、バックエンドは localhost:8080 でアクセスできます。  
 PHPの場合は localhost:3000 でアクセスできます。  
 
